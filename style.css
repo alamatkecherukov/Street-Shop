@@ -1,0 +1,255 @@
+:root{
+    --1: linear-gradient(120deg, #fcfcfc, #e1e1e1);
+    --2: #212121; /* сплошной цвет, не градиент — для hover */
+    --3: linear-gradient(120deg, #fcfcfc, #e1e1e1);
+}
+
+@font-face {
+    font-family: regularFont_1;
+    src: url(fonts/PTSerif-Regular.ttf);
+    font-display: swap;
+}
+@font-face {
+    font-family: regularFont_2;
+    src: url(fonts/PlayfairDisplay-VariableFont_wght.ttf);
+    font-display: swap;
+}
+@font-face {
+    font-family: FontZAG;
+    src: url(fonts/BebasNeueCyrillic.ttf);
+    font-display: swap;
+}
+@font-face {
+    font-family: FontZAG_1;
+    src: url(fonts/SofiaSansExtraCondensed-Thin.ttf);
+    font-display: swap;
+}
+
+*{
+    box-sizing: border-box;
+    font-family: regularFont_1;
+}
+
+body{
+    background: #F4F5F7;
+    padding-top: 64px; /* чтобы фиксированная шапка не наезжала на контент */
+    margin: 0;
+}
+
+/* Базовый h1 без гигантского размера — иначе ломает всё */
+h1{
+    font-family: FontZAG_1;
+    font-weight: 500;
+    margin: 0;
+}
+
+h2, h3{
+    font-family: regularFont_2;
+}
+
+/* ---------- Шапка ---------- */
+header{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 10px 16px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    background: #fff;
+    width: 100%;
+    border-bottom: 1px solid #e6e6e6;
+    box-shadow: 0 2px 10px rgba(0,0,0,.06);
+}
+#headerP{
+    position: absolute;
+    left: 5%;
+    font-family: regularFont_1;
+    font-size: 130%;
+    margin: 0;
+}
+header a{
+    margin-left: 4px;
+    font-family: FontZAG;
+    text-decoration: none;
+    color: #717171;
+    font-size: 150%;
+    transition: color .3s ease;
+}
+header a:hover{
+    color: #212121;
+}
+header p{
+    margin: 0 4px 0 0;
+    font-size: 150%;
+    font-family: FontZAG;
+}
+
+/* ---------- Hero ---------- */
+.hero{
+    max-width: 1500px;
+    margin: 0 auto;
+    position: relative;
+}
+.hero x-carousel{
+    display: block;
+    height: 80vh;
+    width: 100%;
+    z-index: 10;
+}
+.hero h1{
+    position: absolute;
+    z-index: 99;
+    top: 2%;
+    left: 0;
+    right: 0;
+    margin: 0;
+    text-align: center;
+    color: #ffffff;
+    font-size: clamp(2.5rem, 5vw, 5.5rem) !important;
+    padding: 0 16px;
+    text-shadow: 0 1px 12px rgba(0,0,0,.6);
+    background: #21212174;
+    backdrop-filter: blur(1px);
+}
+
+/* ---------- Чипсы категорий ---------- */
+.categories{
+    margin: 24px 16px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    padding: 8px;
+    justify-content: center;
+    gap: 16px;
+}
+.categories a{
+    font-size: 120%;
+    color: #000;
+    text-decoration: none;
+    padding: 8px 20px;
+    border-radius: 32px;
+    box-shadow: #8d8d8d82 1px 2px 2px;
+    margin: 4px;
+    border: 1px solid transparent;
+    background:
+        linear-gradient(#fff, #fff) padding-box,
+        linear-gradient(135deg, #ffffff, #a7a7a7) border-box;
+    transition: color 0.3s ease, background 0.3s ease;
+}
+.categories a:hover{
+    color: #fff;
+    background:
+        linear-gradient(var(--2), var(--2)) padding-box,
+        linear-gradient(135deg, #ffffff, #a7a7a7) border-box;
+}
+
+/* ---------- Сетка карточек (2 в ряд) ---------- */
+.cardsGrid{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 16px 48px;
+    justify-items: stretch;
+    align-items: start;
+}
+.card{
+    width: 100%;
+    text-align: center;
+    border-radius: 16px;
+    background:
+        linear-gradient(120deg, #fff, #f4efef) padding-box,
+        linear-gradient(120deg, #ffffff, #a7a7a7) border-box;
+    border: 1px solid transparent;
+    overflow: hidden;
+    margin: 0 auto;
+    box-shadow: #8d8d8d82 2px 3px 2px;
+    padding: 0 0 12px 0;
+}
+.card img{
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    display: block;
+}
+.card a{
+    display: inline-block;
+    background: #000;
+    padding: 8px 48px;
+    text-align: center;
+    text-decoration: none;
+    color: #f4efef;
+    border-radius: 16px;
+    margin-bottom: 4px;
+    transition: background-color 0.3s ease;
+}
+.card a:hover{
+    background-color: #212121;
+}
+.card p, .card h3{
+    margin: 8px;
+}
+.card h3{
+    font-size: 200%;
+}
+.card p{
+    font-family: regularFont_1;
+}
+
+/* ---------- Футер ---------- */
+footer{
+    padding: 48px 24px;
+    display: flex;
+    gap: 24px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: #000;
+    color: #fff;
+    text-align: center;
+}
+footer h2{
+    font-family: FontZAG;
+    font-weight: 100;
+    font-size: 200%;
+    letter-spacing: .02em;
+    margin: 0;
+    text-align: center;
+}
+.footerLV1,
+.footerLV2{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 420px;
+}
+footer p{
+    font-family: regularFont_1;
+    font-weight: 400;
+    font-size: 100%;
+    line-height: 1.45;
+    color: #d7d7d7;
+    margin: 0;
+    max-width: 34ch;
+}
+footer a{
+    font-family: FontZAG;
+    font-weight: 100;
+    font-size: 130%;
+    letter-spacing: .04em;
+    color: #f7ec1c;
+    text-decoration: none;
+    padding: 4px 0;
+    transition: color .3s ease, transform .3s ease;
+    display: inline-block;
+}
+footer a:hover{
+    color: #fff;
+    transform: translateY(-1px);
+}

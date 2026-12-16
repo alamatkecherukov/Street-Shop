@@ -1,0 +1,73 @@
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Street Shop</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+    <script src="librarys/carousel.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="adaptive.css">    
+</head>
+<body>
+    <header>
+        <p>Главная</p>
+        <a href="catalog.html">Каталог</a>
+    </header>
+    <main>
+        <div class="hero" id="hero">
+            <h1>СКИДКА НА КРОСОВКИ 20%</h1>
+            <x-carousel images=" images/img2.jpg, images/img3.jpg" ratio="1/1" loop autoplay="3000"></x-carousel> 
+        </div>
+        <div class="categories">
+            <a href="#">Мужская одежда</a>
+            <a href="#">Обувь</a>
+            <a href="#">Аксессуары</a>
+        </div>
+        <div class="boxForCards" id="boxForCards">
+            <div class="cardsGrid">
+                <div class="card">
+                    <x-carousel images="images/img2.jpg, images/img3.jpg" ratio="1/1" loop autoplay="0"></x-carousel>
+                    <div class="cardLV1">
+                        <h3>Кожаные кросовки</h3> <!--Name -->
+                        <p>Премиальные кожаные кросовки бордового цвета</p> <!--Info-->
+                        <p>5000₽</p> <!--Price-->
+                    </div>
+                    <a href="">Купить</a>
+                </div>
+                <div class="card">
+                    <x-carousel images=" images/img2.jpg, images/img3.jpg" ratio="1/1" loop autoplay="0"></x-carousel>
+                    <div class="cardLV1">
+                        <h3>Кожаные кросовки</h3> <!--Name -->
+                        <p>Премиальные кожаные кросовки бордового цвета</p> <!--Info-->
+                        <p>5000₽</p> <!--Price-->
+                    </div>
+                    <a href="">Купить</a>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer>
+        <h2>Подберём, подскажем, доставим.</h2>
+        <div class="footerLV1">
+            <div class="footerLV2" id="footerLV2">
+            <p>Подберём размер, подскажем по стилю, оформим доставку.</p>
+            </div>
+            <div class="footerLV2">
+                <p>адреса самовывоза: ул. Толстого 180Б и ул. Осетинская 105А;</p>
+                <a href="">Телефон</a>
+                <a href="">Instagram</a>
+                <a href="">Контакт</a>    
+            </div>
+        </div>
+    </footer>
+<script>
+  new Swiper('.swiper', {
+    loop: true,
+    autoplay: { delay: 3000 },
+    pagination: { el: '.swiper-pagination', clickable: true },
+    navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+/* ---------- Каталог ---------- */
+.catalog {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 24px 16px 48px;
+}
+
+/* Поиск + сортировка */
+.catalog-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.catalog-search {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    font-family: regularFont_1;
+    font-size: 16px;
+    color: #212121;
+    background: #fff;
+    border: 1px solid transparent;
+    border-radius: 32px;
+    box-shadow: #8d8d8d82 1px 2px 2px;
+    background:
+        linear-gradient(#fff, #fff) padding-box,
+        linear-gradient(135deg, #ffffff, #a7a7a7) border-box;
+    outline: none;
+    transition: box-shadow .25s ease, border-color .25s ease;
+}
+.catalog-search::placeholder {
+    color: #9a9a9a;
+}
+.catalog-search:focus {
+    box-shadow: #21212133 0 4px 14px;
+}
+
+.catalog-sort {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.sort-btn {
+    font-family: regularFont_1;
+    font-size: 15px;
+    color: #212121;
+    padding: 8px 18px;
+    border-radius: 32px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    background:
+        linear-gradient(#fff, #fff) padding-box,
+        linear-gradient(135deg, #ffffff, #a7a7a7) border-box;
+    box-shadow: #8d8d8d82 1px 2px 2px;
+    transition: background .25s ease, color .25s ease, transform .25s ease;
+}
+.sort-btn:hover {
+    transform: translateY(-1px);
+}
+.sort-btn.active {
+    color: #fff;
+    background:
+        linear-gradient(var(--2), var(--2)) padding-box,
+        linear-gradient(135deg, #ffffff, #a7a7a7) border-box;
+}
+
+/* Сетка: переиспользуем .cardsGrid, но чуть ровнее отступы */
+.catalog .cardsGrid {
+    max-width: 100%;
+    margin: 0;
+    padding: 0 0 24px;
+}
+
+/* Мобилка */
+@media (max-width: 768px) {
+    .catalog {
+        padding: 16px 8px 32px;
+    }
+    .catalog-controls {
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+    .catalog-search {
+        font-size: 15px;
+        padding: 10px 16px;
+        max-width: 100%;
+    }
+    .sort-btn {
+        font-size: 13px;
+        padding: 6px 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .catalog-sort {
+        gap: 6px;
+    }
+    .sort-btn {
+        font-size: 12px;
+        padding: 6px 12px;
+    }
+}
+/* Жёсткая обрезка 1:1 для каталога */
+.catalog .card img {
+    width: 100%;
+    aspect-ratio: 1 / 1 !important;
+    object-fit: cover !important;
+    object-position: center;
+    display: block;
+}
+
+/* Если используются x-carousel внутри карточек — режем и их */
+.catalog .card x-carousel {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1 !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: hidden;
+    background: transparent;
+}
+
+/* И любые картинки внутри компонента */
+.catalog .card x-carousel img,
+.catalog .card x-carousel picture {
+    width: 100% !important;
+    height: 100% !important;
+    aspect-ratio: 1 / 1 !important;
+    object-fit: cover !important;
+    object-position: center;
+    display: block;
+}

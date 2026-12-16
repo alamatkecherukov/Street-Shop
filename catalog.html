@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="adaptive.css">
+</head>
+<body>
+    <header>
+        <a href="index.html">Главная</a>
+        <p>Каталог</p>
+    </header>
+
+    <main class="catalog">
+        <!-- Поиск + кнопка фильтров -->
+        <section class="catalog-top">
+            <input type="search" class="catalog-search" placeholder="Поиск по товарам..." aria-label="Поиск по каталогу">
+
+            <details class="filter-toggle">
+                <summary class="filter-summary">Фильтры</summary>
+                <div class="filter-panel">
+                    <div class="filter-group">
+                        <span class="filter-title">Категория</span>
+                        <div class="filter-row">
+                            <button type="button" class="filter-btn active" data-cat="all">Все</button>
+                            <button type="button" class="filter-btn" data-cat="clothes">Одежда</button>
+                            <button type="button" class="filter-btn" data-cat="shoes">Обувь</button>
+                            <button type="button" class="filter-btn" data-cat="accessories">Аксессуары</button>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <span class="filter-title">Сортировка</span>
+                        <div class="filter-row">
+                            <button type="button" class="sort-btn active">По популярности</button>
+                            <button type="button" class="sort-btn">Сначала дешёвые</button>
+                            <button type="button" class="sort-btn">Сначала дорогие</button>
+                            <button type="button" class="sort-btn">Новинки</button>
+                        </div>
+                    </div>
+                </div>
+            </details>
+        </section>
+
+        <!-- Сетка карточек -->
+        <div class="cardsGrid">
+            <div class="card" data-cat="shoes">
+                <img src="images/img5.jpg" alt="Кожаные кроссовки">
+                <div class="cardLV1">
+                    <h3>Кожаные кроссовки</h3>
+                    <p>Премиальные кожаные кроссовки темно-синего цвета</p>
+                    <p>5000₽</p>
+                </div>
+                <a href="">Купить</a>
+            </div>
+
+            <div class="card" data-cat="shoes">
+                <img src="images/img3.jpg" alt="Кожаные кроссовки">
+                <div class="cardLV1">
+                    <h3>Кожаные кроссовки</h3>
+                    <p>Премиальные кожаные кроссовки бордового цвета</p>
+                    <p>5000₽</p>
+                </div>
+                <a href="">Купить</a>
+            </div>
+
+            <div class="card" data-cat="clothes">
+                <img src="images/img7.jpg" alt="Куртка">
+                <div class="cardLV1">
+                    <h3>Худи</h3>
+                    <p>Утеплённый худи на каждый день</p>
+                    <p>8500₽</p>
+                </div>
+                <a href="">Купить</a>
+            </div>
+
+            <div class="card" data-cat="accessories">
+                <img src="images/img6.jpg" alt="Ремень">
+                <div class="cardLV1">
+                    <h3>Барсетка</h3>
+                    <p>Барсетка из натуральной кожи</p>
+                    <p>2500₽</p>
+                </div>
+                <a href="">Купить</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <h2>ПОДБЕРЁМ, ПОДСКАЖЕМ, ДОСТАВИМ.</h2>
+        <div class="footerLV1">
+            <p>ПОДБЕРЁМ РАЗМЕР, ПОДСКАЖЕМ ПО СТИЛЮ, ОФОРМИМ ДОСТАВКУ.</p>
+        </div>
+        <div class="footerLV2">
+            <p>АДРЕСА САМОВЫВОЗА: УЛ. ТОЛСТОГО 180Б И УЛ. ОСЕТИНСКАЯ 105А</p>
+            <a href="tel:+79000000000">ТЕЛЕФОН</a>
+            <a href="#">INSTAGRAM</a>
+            <a href="#">КОНТАКТ</a>
+        </div>
+    </footer>
+
+    <style>
+        .catalog { max-width: 1000px; margin: 0 auto; padding: 24px 16px 48px; }
+
+        /* Поиск + панель фильтров */
+        .catalog-top {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .catalog-search {
+            width: 100%; max-width: 480px;
+            padding: 12px 20px; font-family: regularFont_1; font-size: 16px; color: #212121;
+            background: linear-gradient(#fff, #fff) padding-box, linear-gradient(135deg, #ffffff, #a7a7a7) border-box;
+            border: 1px solid transparent; border-radius: 32px;
+            box-shadow: #8d8d8d82 1px 2px 2px; outline: none;
+        }
+        .catalog-search::placeholder { color: #9a9a9a; }
+
+        .filter-toggle { width: 100%; max-width: 480px; }
+        .filter-summary {
+            list-style: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 8px 18px;
+            margin: 0 auto;
+            width: fit-content;
+            font-family: regularFont_1;
+            font-size: 15px;
+            color: #212121;
+            border-radius: 32px;
+            border: 1px solid transparent;
+            background: linear-gradient(#fff, #fff) padding-box, linear-gradient(135deg, #ffffff, #a7a7a7) border-box;
+            box-shadow: #8d8d8d82 1px 2px 2px;
+            user-select: none;
+        }
+        .filter-summary::-webkit-details-marker { display: none; }
+        .filter-summary::after {
+            content: "▾";
+            font-size: 14px;
+            transition: transform .2s ease;
+        }
+        .filter-toggle[open] .filter-summary::after {
+            transform: rotate(180deg);
+        }
+
+        .filter-panel {
+            margin-top: 12px;
+            padding: 16px;
+            border-radius: 16px;
+            background: linear-gradient(120deg, #f1f1f1, #e9e9e9) padding-box, linear-gradient(120deg, #ffffff, #a7a7a7) border-box;
+            border: 1px solid transparent;
+            box-shadow: #8d8d8d82 2px 3px 2px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .filter-group { display: flex; flex-direction: column; gap: 8px; }
+        .filter-title {
+            font-family: regularFont_1;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: .04em;
+            color: #717171;
+            text-align: center;
+        }
+        .filter-row {
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+        }
+
+        .filter-btn,
+        .sort-btn {
+            font-family: regularFont_1; font-size: 14px; color: #212121;
+            padding: 7px 16px; border-radius: 32px; border: 1px solid transparent; cursor: pointer;
+            background: linear-gradient(#fff, #fff) padding-box, linear-gradient(135deg, #ffffff, #a7a7a7) border-box;
+            box-shadow: #8d8d8d82 1px 2px 2px;
+            transition: background .25s ease, color .25s ease;
+        }
+        .filter-btn.active,
+        .sort-btn.active {
+            color: #fff;
+            background: linear-gradient(#212121, #212121) padding-box, linear-gradient(135deg, #ffffff, #a7a7a7) border-box;
+        }
+
+        .catalog .cardsGrid { max-width: 100%; margin: 0; padding: 0 0 24px; }
+
+        /* 1:1 обрезка, чтобы убрать чёрный низ */
+        .catalog .card img {
+            width: 100%;
+            aspect-ratio: 1 / 1 !important;
+            object-fit: cover !important;
+            object-position: center;
+            display: block;
+        }
+        .catalog .card x-carousel {
+            display: block;
+            width: 100%;
+            aspect-ratio: 1 / 1 !important;
+            height: auto !important;
+            max-height: none !important;
+            overflow: hidden;
+            background: transparent;
+        }
+        .catalog .card x-carousel img,
+        .catalog .card x-carousel picture {
+            width: 100% !important;
+            height: 100% !important;
+            aspect-ratio: 1 / 1 !important;
+            object-fit: cover !important;
+            object-position: center;
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .catalog { padding: 16px 8px 32px; }
+            .catalog-top { gap: 10px; margin-bottom: 16px; }
+            .catalog-search { font-size: 15px; padding: 10px 16px; max-width: 100%; }
+            .filter-toggle { max-width: 100%; }
+            .filter-summary { font-size: 14px; padding: 7px 14px; }
+            .filter-panel { padding: 12px; }
+            .filter-btn, .sort-btn { font-size: 13px; padding: 6px 12px; }
+        }
+        @media (max-width: 480px) {
+            .filter-btn, .sort-btn { font-size: 12px; padding: 6px 10px; }
+        }
+    </style>
+</body>
+</html>
