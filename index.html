@@ -1,73 +1,605 @@
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Street Shop</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
-    <script src="librarys/carousel.js"></script>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="adaptive.css">    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Выбор стиля</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&family=Manrope:wght@400;600;800&family=Oswald:wght@400;500&family=PT+Sans:wght@400;700&family=PT+Serif:ital@0;1&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: #fff;
+    color: #111;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 64px;
+  }
+
+  .screen { display: none; min-height: 100vh; }
+  .screen.active { display: block; }
+
+  /* ========== СТАРТОВАЯ ========== */
+  .picker { max-width: 720px; margin: 0 auto; padding: 64px 20px; }
+  .picker h1 { font-size: 28px; font-weight: 600; margin-bottom: 8px; }
+  .picker p { font-size: 15px; color: #666; margin-bottom: 32px; line-height: 1.5; }
+  .picker-list { display: flex; flex-direction: column; border-top: 1px solid #ddd; }
+  .picker-list button {
+    display: flex; justify-content: space-between; align-items: center;
+    width: 100%; padding: 18px 4px; background: none; border: none;
+    border-bottom: 1px solid #ddd; font: inherit; font-size: 16px;
+    text-align: left; cursor: pointer; color: #111;
+  }
+  .picker-list button:hover { background: #f6f6f6; }
+  .picker-list span { color: #888; font-size: 13px; }
+
+  .back-bar { position: fixed; top: 10px; left: 10px; z-index: 2000; }
+  .back-btn {
+    border: 1px solid currentColor; background: #fff; color: #111;
+    padding: 7px 12px; font: 12px 'Inter', sans-serif; cursor: pointer;
+  }
+  .back-btn:hover { background: #111; color: #fff; }
+
+  .site { min-height: 100vh; }
+  .site img { display: block; max-width: 100%; }
+  .ph {
+    background: #d8d4ca; display: flex; align-items: center; justify-content: center;
+    color: #6d685e; font-size: 12px; aspect-ratio: 1 / 1; width: 100%;
+  }
+
+  /* ========== КОРЗИНА И ПРОФИЛЬ (общие, стилизуются через переменные темы) ========== */
+  .sheet-panel {
+    position: fixed; inset: 0; z-index: 3000;
+    background: rgba(0,0,0,.45);
+    display: none; align-items: flex-end; justify-content: center;
+  }
+  .sheet-panel.open { display: flex; }
+  .sheet {
+    background: #fff; color: #111; width: 100%; max-width: 520px;
+    max-height: 80vh; overflow-y: auto; padding: 20px;
+    border-radius: 16px 16px 0 0;
+    font-family: 'Inter', sans-serif;
+  }
+  .sheet h2 { font-size: 20px; margin-bottom: 12px; }
+  .cart-item {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 12px; padding: 10px 0; border-bottom: 1px solid #eee; font-size: 14px;
+  }
+  .cart-item small { color: #777; display: block; }
+  .cart-item button {
+    border: 1px solid #ccc; background: #fff; cursor: pointer; padding: 4px 8px;
+  }
+  .cart-total { margin-top: 14px; font-weight: 700; font-size: 16px; text-align: right; }
+  .cart-actions { display: flex; gap: 10px; margin-top: 16px; }
+  .cart-actions button {
+    flex: 1; padding: 10px; border: 1px solid #111; background: #fff;
+    font: inherit; cursor: pointer;
+  }
+  .cart-actions .checkout { background: #111; color: #fff; }
+  .profile-body { font-size: 14px; line-height: 1.6; color: #333; }
+  .profile-body strong { display: block; margin-top: 12px; color: #111; }
+
+  /* ============================================================
+     ВАРИАНТ 1 — «ВИТРИНА У ДОМА»
+     ============================================================ */
+  .t1 { background: #E9E4D8; color: #191816; font-family: 'PT Serif', Georgia, serif; }
+  .t1 .top {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 16px 24px; border-bottom: 2px solid #191816;
+    font-family: 'Oswald', sans-serif; text-transform: uppercase;
+    letter-spacing: .02em; font-size: 15px;
+  }
+  .t1 .top nav { display: flex; gap: 18px; }
+  .t1 .top a { color: #191816; text-decoration: none; }
+  .t1 .top a.active { text-decoration: underline; text-underline-offset: 4px; }
+  .t1 .hero {
+    display: grid; grid-template-columns: 1.15fr .85fr; gap: 24px;
+    padding: 40px 24px 32px; border-bottom: 2px solid #191816; align-items: end;
+  }
+  .t1 .hero h1 {
+    font-family: 'Oswald', sans-serif; font-size: clamp(40px, 7vw, 96px);
+    line-height: .95; text-transform: uppercase; font-weight: 500; max-width: 12ch;
+  }
+  .t1 .hero .side { font-size: 15px; line-height: 1.55; max-width: 34ch; justify-self: end; }
+  .t1 .hero .side strong { display: block; font-family: 'Oswald', sans-serif; font-size: 22px; margin-bottom: 6px; }
+  .t1 .hero .side a {
+    display: inline-block; margin-top: 12px; padding: 8px 16px;
+    background: #B34A2E; color: #fff; text-decoration: none;
+    font-family: 'Oswald', sans-serif; text-transform: uppercase;
+    letter-spacing: .04em; font-size: 14px;
+  }
+  .t1 .filters { display: flex; flex-wrap: wrap; padding: 0 24px; border-bottom: 1px solid #191816; }
+  .t1 .filters a {
+    padding: 12px 18px 12px 0; margin-right: 18px; color: #191816;
+    text-decoration: none; font-family: 'Oswald', sans-serif;
+    text-transform: uppercase; font-size: 14px; letter-spacing: .03em;
+  }
+  .t1 .filters a:first-child { font-weight: 700; }
+  .t1 .grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 0;
+    padding: 0 24px 48px; border-left: 1px solid #191816;
+    border-right: 1px solid #191816; margin: 0 24px;
+  }
+  .t1 .item { padding: 24px 20px 28px; border-bottom: 1px solid #191816; border-right: 1px solid #191816; }
+  .t1 .item:nth-child(2n) { border-right: none; }
+  .t1 .item .img-wrap { background: #fff; padding: 16px; border: 1px solid #191816; margin-bottom: 14px; }
+  .t1 .item h3 { font-family: 'Oswald', sans-serif; font-size: 20px; text-transform: uppercase; margin-bottom: 4px; }
+  .t1 .item p { font-size: 14px; color: #3d3a34; line-height: 1.45; margin-bottom: 12px; }
+  .t1 .item .row { display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed #191816; padding-top: 10px; }
+  .t1 .item .price { font-family: 'Oswald', sans-serif; font-size: 22px; }
+  .t1 .item .buy {
+    font-family: 'Oswald', sans-serif; text-transform: uppercase; font-size: 13px;
+    letter-spacing: .04em; background: #191816; color: #E9E4D8;
+    border: none; cursor: pointer; padding: 6px 14px;
+  }
+  .t1 footer {
+    border-top: 2px solid #191816; padding: 24px; display: grid;
+    grid-template-columns: 1fr 1fr; gap: 24px; font-size: 14px; line-height: 1.5;
+  }
+  .t1 footer h2 { font-family: 'Oswald', sans-serif; font-size: 20px; text-transform: uppercase; margin-bottom: 6px; }
+  .t1 footer a { color: #B34A2E; }
+
+  /* нижняя панель варианта 1 */
+  .t1 .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 1500;
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    background: #E9E4D8; border-top: 2px solid #191816;
+  }
+  .t1 .bottom-nav button {
+    border: none; background: none; font: inherit; font-family: 'Oswald', sans-serif;
+    text-transform: uppercase; font-size: 13px; letter-spacing: .04em;
+    padding: 12px 4px; cursor: pointer; color: #191816;
+    border-right: 1px solid #191816; position: relative;
+  }
+  .t1 .bottom-nav button:last-child { border-right: none; }
+  .t1 .bottom-nav button.active { background: #191816; color: #E9E4D8; }
+  .t1 .bottom-nav .cart-count {
+    background: #B34A2E; color: #fff; font-size: 10px;
+    min-width: 16px; height: 16px; border-radius: 8px;
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 0 4px; margin-left: 4px;
+  }
+
+  /* ============================================================
+     ВАРИАНТ 2 — «ЛЕНТА-ЖУРНАЛ»
+     ============================================================ */
+  .t2 { background: #F5F3EE; color: #141414; font-family: 'Cormorant Garamond', Georgia, serif; }
+  .t2 .masthead {
+    padding: 28px 20px 14px; border-bottom: 1px solid #141414;
+    display: flex; justify-content: space-between; align-items: baseline;
+  }
+  .t2 .masthead h1 { font-size: 40px; font-weight: 700; line-height: 1; }
+  .t2 .masthead span { font-family: 'Inter', sans-serif; font-size: 12px; color: #7b7467; }
+  .t2 .feed { padding: 0 20px 40px; }
+  .t2 .lead-story { padding: 24px 0 28px; border-bottom: 1px solid #141414; }
+  .t2 .lead-story .img-wrap { background: #fff; margin-bottom: 16px; }
+  .t2 .lead-story h2 { font-size: clamp(34px, 7vw, 56px); line-height: 1; font-weight: 500; margin-bottom: 10px; }
+  .t2 .lead-story p { font-family: 'Inter', sans-serif; font-size: 14px; line-height: 1.6; color: #4a463f; max-width: 44ch; margin-bottom: 16px; }
+  .t2 .lead-story .row { display: flex; align-items: baseline; gap: 18px; }
+  .t2 .lead-story .price { font-size: 34px; font-weight: 700; }
+  .t2 .lead-story .buy {
+    font-family: 'Inter', sans-serif; font-size: 13px; text-transform: uppercase;
+    letter-spacing: .08em; background: #141414; color: #F5F3EE;
+    border: none; cursor: pointer; padding: 8px 16px;
+  }
+  .t2 .story {
+    display: grid; grid-template-columns: 1fr 1.6fr; gap: 16px;
+    padding: 22px 0; border-bottom: 1px solid #d8d2c6; align-items: start;
+  }
+  .t2 .story .img-wrap { background: #fff; }
+  .t2 .story h3 { font-size: 24px; line-height: 1.05; font-weight: 500; margin-bottom: 6px; }
+  .t2 .story p { font-family: 'Inter', sans-serif; font-size: 12.5px; line-height: 1.5; color: #4a463f; margin-bottom: 10px; }
+  .t2 .story .row { display: flex; align-items: center; gap: 12px; }
+  .t2 .story .price { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 700; }
+  .t2 .story .buy {
+    font-family: 'Inter', sans-serif; font-size: 11px; text-transform: uppercase;
+    letter-spacing: .08em; color: #141414; background: none;
+    border: 1px solid #141414; cursor: pointer; padding: 5px 10px;
+  }
+  .t2 footer {
+    border-top: 1px solid #141414; padding: 24px 20px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;
+    font-family: 'Inter', sans-serif; font-size: 12px; color: #3c3933;
+  }
+  .t2 footer a { color: #141414; text-decoration: none; border-bottom: 1px solid #141414; }
+
+  /* нижняя панель варианта 2 */
+  .t2 .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 1500;
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    background: #F5F3EE; border-top: 1px solid #141414;
+    font-family: 'Inter', sans-serif;
+  }
+  .t2 .bottom-nav button {
+    border: none; background: none; font: inherit; font-size: 11px;
+    text-transform: uppercase; letter-spacing: .08em;
+    padding: 12px 4px; cursor: pointer; color: #7b7467;
+  }
+  .t2 .bottom-nav button.active { color: #141414; font-weight: 600; }
+  .t2 .bottom-nav .cart-count {
+    background: #141414; color: #F5F3EE; font-size: 10px;
+    min-width: 16px; height: 16px; border-radius: 8px;
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 0 4px; margin-left: 4px;
+  }
+
+  /* ============================================================
+     ВАРИАНТ 3 — «УНИВЕРМАГ / БУТИК»
+     ============================================================ */
+  .t3 { background: #EFEAE3; color: #1f1b16; font-family: 'Manrope', sans-serif; }
+  .t3 .top {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 24px; border-bottom: 1px solid #c9bfae;
+    font-size: 13px; letter-spacing: .04em; text-transform: uppercase;
+    color: #6b6050;
+  }
+  .t3 .top span { font-family: 'Playfair Display', serif; font-size: 19px; letter-spacing: 0; text-transform: none; color: #1f1b16; }
+  .t3 .top nav { display: flex; gap: 16px; }
+  .t3 .top a { color: #6b6050; text-decoration: none; }
+  .t3 .top a.active { color: #1f1b16; }
+
+  .t3 .hero {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+    border-bottom: 1px solid #c9bfae;
+  }
+  .t3 .hero .text {
+    padding: 44px 28px; display: flex; flex-direction: column; justify-content: center;
+  }
+  .t3 .hero h1 {
+    font-family: 'Playfair Display', serif; font-weight: 600;
+    font-size: clamp(34px, 5vw, 62px); line-height: 1.02; margin-bottom: 14px;
+  }
+  .t3 .hero p { font-size: 14px; line-height: 1.6; color: #5d5447; max-width: 36ch; margin-bottom: 20px; }
+  .t3 .hero .cta {
+    align-self: flex-start; background: #2b241c; color: #EFEAE3;
+    text-decoration: none; padding: 11px 20px; font-size: 13px;
+    letter-spacing: .04em; text-transform: uppercase;
+  }
+  .t3 .hero .visual {
+    background: #e3dbcf; border-left: 1px solid #c9bfae;
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+  }
+  .t3 .hero .visual img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+
+  .t3 .filters {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    padding: 16px 24px; border-bottom: 1px solid #c9bfae;
+  }
+  .t3 .filters a {
+    color: #1f1b16; text-decoration: none; font-size: 13px;
+    padding: 6px 14px; border: 1px solid #c9bfae; border-radius: 999px;
+    background: #f7f3ec;
+  }
+  .t3 .filters a.active { background: #2b241c; color: #EFEAE3; border-color: #2b241c; }
+
+  .t3 .grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px;
+    padding: 22px 24px 48px;
+  }
+  .t3 .item {
+    background: #f7f3ec; border: 1px solid #d9cfbe; padding: 14px;
+    display: flex; flex-direction: column;
+  }
+  .t3 .item .img-wrap { background: #e3dbcf; margin-bottom: 12px; }
+  .t3 .item h3 { font-family: 'Playfair Display', serif; font-size: 21px; font-weight: 600; margin-bottom: 4px; }
+  .t3 .item p { font-size: 13px; color: #5d5447; line-height: 1.5; margin-bottom: 12px; flex: 1; }
+  .t3 .item .row { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #d9cfbe; padding-top: 10px; }
+  .t3 .item .price { font-weight: 800; font-size: 17px; }
+  .t3 .item .buy {
+    background: #1f1b16; color: #EFEAE3; border: none; cursor: pointer;
+    font-size: 12px; letter-spacing: .04em; text-transform: uppercase;
+    padding: 7px 12px;
+  }
+  .t3 footer {
+    border-top: 1px solid #c9bfae; padding: 24px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+    font-size: 13px; line-height: 1.6; color: #5d5447;
+  }
+  .t3 footer h2 { font-family: 'Playfair Display', serif; font-size: 18px; color: #1f1b16; margin-bottom: 4px; }
+  .t3 footer a { color: #1f1b16; text-decoration: underline; }
+
+  /* нижняя панель варианта 3 */
+  .t3 .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 1500;
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    background: #f7f3ec; border-top: 1px solid #c9bfae;
+    padding: 6px 8px;
+  }
+  .t3 .bottom-nav button {
+    border: none; background: none; font: inherit; font-size: 12px;
+    letter-spacing: .03em; text-transform: uppercase;
+    padding: 8px 4px; cursor: pointer; color: #6b6050;
+    border-radius: 999px;
+  }
+  .t3 .bottom-nav button.active { background: #2b241c; color: #EFEAE3; font-weight: 600; }
+  .t3 .bottom-nav .cart-count {
+    background: #8a5a2b; color: #fff; font-size: 10px;
+    min-width: 16px; height: 16px; border-radius: 8px;
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 0 4px; margin-left: 4px;
+  }
+
+  /* адаптив */
+  @media (max-width: 760px) {
+    .t1 .hero { grid-template-columns: 1fr; }
+    .t1 .hero .side { justify-self: start; }
+    .t1 .grid { margin: 0 12px; padding: 0 12px 32px; }
+    .t1 .item { padding: 16px 12px 20px; }
+    .t2 .story { grid-template-columns: 90px 1fr; }
+    .t3 .hero { grid-template-columns: 1fr; }
+    .t3 .hero .visual { border-left: none; border-top: 1px solid #c9bfae; }
+    .t3 .grid { padding: 18px 14px 40px; gap: 12px; }
+  }
+</style>
 </head>
 <body>
-    <header>
-        <p>Главная</p>
-        <a href="catalog.html">Каталог</a>
-    </header>
-    <main>
-        <div class="hero" id="hero">
-            <h1>СКИДКА НА КРОСОВКИ 20%</h1>
-            <x-carousel images=" images/img2.jpg, images/img3.jpg" ratio="1/1" loop autoplay="3000"></x-carousel> 
+
+<!-- СТАРТОВАЯ -->
+<section id="picker" class="screen active">
+  <div class="picker">
+    <h1>Варианты стиля</h1>
+    <p>Три направления под мобильное приложение. Открой любое, добавь товар в корзину и вернись выбрать другое.</p>
+    <div class="picker-list">
+      <button onclick="show('v1')">Витрина у дома <span>локальный магазин, бумага, Oswald + PT Serif</span></button>
+      <button onclick="show('v2')">Лента-журнал <span>вертикальная лента, Cormorant + Inter</span></button>
+      <button onclick="show('v3')">Универмаг <span>спокойный бутик, Playfair + Manrope</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ВАРИАНТ 1 -->
+<section id="v1" class="screen t1 site">
+  <div class="back-bar"><button class="back-btn" onclick="show('picker')">← Назад</button></div>
+  <header class="top" id="t1-top">
+    <span>МАГАЗИН НА ТОЛСТОГО</span>
+    <nav><a class="active" href="#t1-top">Главная</a><a href="#t1-catalog">Каталог</a></nav>
+  </header>
+
+  <div class="hero">
+    <h1>Кроссовки из кожи. Скидка 20%</h1>
+    <div class="side">
+      <strong>Забрать сегодня</strong>
+      ул. Толстого 180Б и ул. Осетинская 105А. Размеры 40–45, примерка на месте.
+      <a href="#t1-catalog">Смотреть каталог</a>
+    </div>
+  </div>
+
+  <nav class="filters" id="t1-catalog">
+    <a href="#t1-catalog">Мужская одежда</a><a href="#t1-catalog">Обувь</a><a href="#t1-catalog">Аксессуары</a><a href="#t1-catalog">Скидки</a><a href="#t1-catalog">Новинки</a><a href="#t1-catalog">Акции</a>
+  </nav>
+
+  <div class="grid">
+    <div class="item">
+      <div class="img-wrap"><img src="images/img1.jpg" alt="Кожаные кроссовки" onerror="this.style.display='none';this.parentNode.classList.add('ph');this.parentNode.textContent='Фото 1'"></div>
+      <h3>Кожаные кроссовки</h3>
+      <p>Телячья кожа, бордо, размеры 40–45. Подошва резиновая, шнурки в комплекте.</p>
+      <div class="row"><span class="price">5000₽</span><button class="buy" onclick="addToCart('Кожаные кроссовки', 5000)">В корзину</button></div>
+    </div>
+    <div class="item">
+      <div class="img-wrap"><img src="images/img2.jpg" alt="Кожаные кроссовки" onerror="this.style.display='none';this.parentNode.classList.add('ph');this.parentNode.textContent='Фото 2'"></div>
+      <h3>Кожаные кроссовки</h3>
+      <p>Телячья кожа, бордо, размеры 40–45. Подошва резиновая, шнурки в комплекте.</p>
+      <div class="row"><span class="price">5000₽</span><button class="buy" onclick="addToCart('Кожаные кроссовки', 5000)">В корзину</button></div>
+    </div>
+  </div>
+
+  <footer>
+    <div>
+      <h2>Подберём, подскажем, доставим</h2>
+      <p>Позвоните или напишите — поможем выбрать размер и оформить доставку.</p>
+    </div>
+    <div>
+      <h2>Самовывоз</h2>
+      <p>ул. Толстого 180Б<br>ул. Осетинская 105А<br><a href="#">Телефон</a> · <a href="#">Instagram</a></p>
+    </div>
+  </footer>
+
+  <nav class="bottom-nav">
+    <button onclick="scrollTop('v1')" class="active">Главная</button>
+    <button onclick="openCart()">Корзина <span class="cart-count" data-count>0</span></button>
+    <button onclick="openProfile()">Профиль</button>
+  </nav>
+</section>
+
+<!-- ВАРИАНТ 2 -->
+<section id="v2" class="screen t2 site">
+  <div class="back-bar"><button class="back-btn" onclick="show('picker')">← Назад</button></div>
+  <header class="masthead" id="t2-top">
+    <h1>Мужской магазин</h1>
+    <span>пн–сб, 10:00–19:00</span>
+  </header>
+
+  <div class="feed">
+    <article class="lead-story">
+      <div class="img-wrap"><img src="images/img1.jpg" alt="Кожаные кроссовки" onerror="this.style.display='none';this.parentNode.classList.add('ph');this.parentNode.textContent='Фото 1'"></div>
+      <h2>Кроссовки из телячьей кожи</h2>
+      <p>Бордо, размеры 40–45. Подошва резиновая, шнурки в комплекте. Забрать сегодня на Толстого 180Б или Осетинской 105А.</p>
+      <div class="row">
+        <span class="price">5000₽</span>
+        <button class="buy" onclick="addToCart('Кожаные кроссовки', 5000)">В корзину</button>
+      </div>
+    </article>
+
+    <article class="story">
+      <div class="img-wrap"><img src="images/img2.jpg" alt="Кожаные кроссовки" onerror="this.style.display='none';this.parentNode.classList.add('ph');this.parentNode.textContent='Фото 2'"></div>
+      <div>
+        <h3>Кожаные кроссовки</h3>
+        <p>Телячья кожа, бордо. Размеры 40–45, подошва резиновая.</p>
+        <div class="row">
+          <span class="price">5000₽</span>
+          <button class="buy" onclick="addToCart('Кожаные кроссовки', 5000)">В корзину</button>
         </div>
-        <div class="categories">
-            <a href="#">Мужская одежда</a>
-            <a href="#">Обувь</a>
-            <a href="#">Аксессуары</a>
-        </div>
-        <div class="boxForCards" id="boxForCards">
-            <div class="cardsGrid">
-                <div class="card">
-                    <x-carousel images="images/img2.jpg, images/img3.jpg" ratio="1/1" loop autoplay="0"></x-carousel>
-                    <div class="cardLV1">
-                        <h3>Кожаные кросовки</h3> <!--Name -->
-                        <p>Премиальные кожаные кросовки бордового цвета</p> <!--Info-->
-                        <p>5000₽</p> <!--Price-->
-                    </div>
-                    <a href="">Купить</a>
-                </div>
-                <div class="card">
-                    <x-carousel images=" images/img2.jpg, images/img3.jpg" ratio="1/1" loop autoplay="0"></x-carousel>
-                    <div class="cardLV1">
-                        <h3>Кожаные кросовки</h3> <!--Name -->
-                        <p>Премиальные кожаные кросовки бордового цвета</p> <!--Info-->
-                        <p>5000₽</p> <!--Price-->
-                    </div>
-                    <a href="">Купить</a>
-                </div>
-            </div>
-        </div>
-    </main>
-    <footer>
-        <h2>Подберём, подскажем, доставим.</h2>
-        <div class="footerLV1">
-            <div class="footerLV2" id="footerLV2">
-            <p>Подберём размер, подскажем по стилю, оформим доставку.</p>
-            </div>
-            <div class="footerLV2">
-                <p>адреса самовывоза: ул. Толстого 180Б и ул. Осетинская 105А;</p>
-                <a href="">Телефон</a>
-                <a href="">Instagram</a>
-                <a href="">Контакт</a>    
-            </div>
-        </div>
-    </footer>
+      </div>
+    </article>
+  </div>
+
+  <footer>
+    <span>ул. Толстого 180Б · ул. Осетинская 105А</span>
+    <span><a href="#">Телефон</a> · <a href="#">Instagram</a></span>
+  </footer>
+
+  <nav class="bottom-nav">
+    <button onclick="scrollTop('v2')" class="active">Главная</button>
+    <button onclick="openCart()">Корзина <span class="cart-count" data-count>0</span></button>
+    <button onclick="openProfile()">Профиль</button>
+  </nav>
+</section>
+
+<!-- ВАРИАНТ 3 -->
+<section id="v3" class="screen t3 site">
+  <div class="back-bar"><button class="back-btn" onclick="show('picker')">← Назад</button></div>
+  <header class="top" id="t3-top">
+    <span>Мужской универмаг</span>
+    <nav><a class="active" href="#t3-top">Главная</a><a href="#t3-catalog">Каталог</a></nav>
+  </header>
+
+  <div class="hero">
+    <div class="text">
+      <h1>Кроссовки и вещи на каждый день</h1>
+      <p>Кожаные кроссовки бордового цвета, размеры 40–45. Скидка 20% до конца недели. Забрать можно на Толстого 180Б или Осетинской 105А.</p>
+      <a class="cta" href="#t3-catalog">Смотреть каталог</a>
+    </div>
+    <div class="visual">
+      <img src="images/img1.jpg" alt="Кожаные кроссовки" onerror="this.style.display='none';this.parentNode.classList.add('ph');this.parentNode.textContent='Фото 1'">
+    </div>
+  </div>
+
+  <nav class="filters" id="t3-catalog">
+    <a class="active" href="#t3-catalog">Все</a><a href="#t3-catalog">Одежда</a><a href="#t3-catalog">Обувь</a><a href="#t3-catalog">Аксессуары</a><a href="#t3-catalog">Скидки</a><a href="#t3-catalog">Новинки</a>
+  </nav>
+
+  <div class="grid">
+    <div class="item">
+      <div class="img-wrap"><img src="images/img1.jpg" alt="Кожаные кроссовки" onerror="this.style.display='none';this.parentNode.classList.add('ph');this.parentNode.textContent='Фото 1'"></div>
+      <h3>Кожаные кроссовки</h3>
+      <p>Телячья кожа, бордо, размеры 40–45. Подошва резиновая, шнурки в комплекте.</p>
+      <div class="row"><span class="price">5000₽</span><button class="buy" onclick="addToCart('Кожаные кроссовки', 5000)">В корзину</button></div>
+    </div>
+    <div class="item">
+      <div class="img-wrap"><img src="images/img2.jpg" alt="Кожаные кроссовки" onerror="this.style.display='none';this.parentNode.classList.add('ph');this.parentNode.textContent='Фото 2'"></div>
+      <h3>Кожаные кроссовки</h3>
+      <p>Телячья кожа, бордо, размеры 40–45. Подошва резиновая, шнурки в комплекте.</p>
+      <div class="row"><span class="price">5000₽</span><button class="buy" onclick="addToCart('Кожаные кроссовки', 5000)">В корзину</button></div>
+    </div>
+  </div>
+
+  <footer>
+    <div>
+      <h2>Подберём, подскажем, доставим</h2>
+      <p>Поможем с размером, оформим доставку.</p>
+    </div>
+    <div>
+      <h2>Самовывоз</h2>
+      <p>ул. Толстого 180Б и ул. Осетинская 105А</p>
+      <a href="#">Телефон</a> · <a href="#">Instagram</a>
+    </div>
+  </footer>
+
+  <nav class="bottom-nav">
+    <button onclick="scrollTop('v3')" class="active">Главная</button>
+    <button onclick="openCart()">Корзина <span class="cart-count" data-count>0</span></button>
+    <button onclick="openProfile()">Профиль</button>
+  </nav>
+</section>
+
+<!-- КОРЗИНА -->
+<div class="sheet-panel" id="cartPanel" onclick="if(event.target===this) closeSheet('cartPanel')">
+  <div class="sheet">
+    <h2>Корзина</h2>
+    <div id="cartItems"></div>
+    <div class="cart-total" id="cartTotal">0 ₽</div>
+    <div class="cart-actions">
+      <button onclick="clearCart()">Очистить</button>
+      <button class="checkout" onclick="alert('Заказ оформлен (демо)')">Оформить</button>
+    </div>
+  </div>
+</div>
+
+<!-- ПРОФИЛЬ -->
+<div class="sheet-panel" id="profilePanel" onclick="if(event.target===this) closeSheet('profilePanel')">
+  <div class="sheet">
+    <h2>Профиль</h2>
+    <div class="profile-body">
+      <p>Пока это демо-профиль. Здесь будут заказы, избранное и адреса доставки.</p>
+      <strong>Самовывоз</strong>
+      <p>ул. Толстого 180Б<br>ул. Осетинская 105А</p>
+      <strong>Связь</strong>
+      <p>+7 (900) 000-00-00<br>Instagram</p>
+    </div>
+  </div>
+</div>
+
 <script>
-  new Swiper('.swiper', {
-    loop: true,
-    autoplay: { delay: 3000 },
-    pagination: { el: '.swiper-pagination', clickable: true },
-    navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
-  });
+  const CART_KEY = 'demo_cart_v1';
+
+  function getCart() {
+    try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; }
+    catch { return []; }
+  }
+  function saveCart(cart) {
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    renderCart();
+  }
+  function addToCart(name, price) {
+    const cart = getCart();
+    const found = cart.find(i => i.name === name && i.price === price);
+    if (found) found.qty += 1;
+    else cart.push({ name, price, qty: 1 });
+    saveCart(cart);
+    openCart();
+  }
+  function removeFromCart(index) {
+    const cart = getCart();
+    cart.splice(index, 1);
+    saveCart(cart);
+  }
+  function clearCart() { saveCart([]); }
+
+  function renderCart() {
+    const cart = getCart();
+    const itemsEl = document.getElementById('cartItems');
+    const totalEl = document.getElementById('cartTotal');
+    if (!itemsEl) return;
+
+    itemsEl.innerHTML = cart.length
+      ? cart.map((item, i) => `
+        <div class="cart-item">
+          <div><strong>${item.name}</strong><small>${item.price} ₽ × ${item.qty}</small></div>
+          <button onclick="removeFromCart(${i})">Удалить</button>
+        </div>`).join('')
+      : '<p style="color:#777;font-size:14px">Корзина пуста</p>';
+
+    const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+    totalEl.textContent = total.toLocaleString('ru-RU') + ' ₽';
+
+    const count = cart.reduce((sum, i) => sum + i.qty, 0);
+    document.querySelectorAll('[data-count]').forEach(el => el.textContent = count);
+  }
+
+  function openCart() {
+    renderCart();
+    document.getElementById('cartPanel').classList.add('open');
+  }
+  function openProfile() {
+    document.getElementById('profilePanel').classList.add('open');
+  }
+  function closeSheet(id) {
+    document.getElementById(id).classList.remove('open');
+  }
+  function scrollTop(id) {
+    const sec = document.getElementById(id);
+    if (sec) window.scrollTo({ top: sec.offsetTop, behavior: 'smooth' });
+  }
+
+  function show(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    const el = document.getElementById(id);
+    if (el) el.classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  renderCart();
 </script>
 </body>
 </html>
