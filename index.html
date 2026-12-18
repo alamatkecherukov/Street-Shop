@@ -6,9 +6,10 @@
 <title>Выбор стиля</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&family=Manrope:wght@400;600;800&family=Oswald:wght@400;500&family=PT+Sans:wght@400;700&family=PT+Serif:ital@0;1&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600&family=Manrope:wght@400;600;800&family=Oswald:wght@400;500&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=PT+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
   body {
     font-family: 'Inter', system-ui, sans-serif;
     background: #fff;
@@ -16,7 +17,6 @@
     -webkit-font-smoothing: antialiased;
     padding-bottom: 64px;
   }
-
   .screen { display: none; min-height: 100vh; }
   .screen.active { display: block; }
 
@@ -48,7 +48,7 @@
     color: #6d685e; font-size: 12px; aspect-ratio: 1 / 1; width: 100%;
   }
 
-  /* ========== КОРЗИНА И ПРОФИЛЬ (общие, стилизуются через переменные темы) ========== */
+  /* ========== ОБЩИЕ ШТОРКИ (корзина / профиль) ========== */
   .sheet-panel {
     position: fixed; inset: 0; z-index: 3000;
     background: rgba(0,0,0,.45);
@@ -67,15 +67,10 @@
     gap: 12px; padding: 10px 0; border-bottom: 1px solid #eee; font-size: 14px;
   }
   .cart-item small { color: #777; display: block; }
-  .cart-item button {
-    border: 1px solid #ccc; background: #fff; cursor: pointer; padding: 4px 8px;
-  }
+  .cart-item button { border: 1px solid #ccc; background: #fff; cursor: pointer; padding: 4px 8px; }
   .cart-total { margin-top: 14px; font-weight: 700; font-size: 16px; text-align: right; }
   .cart-actions { display: flex; gap: 10px; margin-top: 16px; }
-  .cart-actions button {
-    flex: 1; padding: 10px; border: 1px solid #111; background: #fff;
-    font: inherit; cursor: pointer;
-  }
+  .cart-actions button { flex: 1; padding: 10px; border: 1px solid #111; background: #fff; cursor: pointer; }
   .cart-actions .checkout { background: #111; color: #fff; }
   .profile-body { font-size: 14px; line-height: 1.6; color: #333; }
   .profile-body strong { display: block; margin-top: 12px; color: #111; }
@@ -115,7 +110,6 @@
     text-decoration: none; font-family: 'Oswald', sans-serif;
     text-transform: uppercase; font-size: 14px; letter-spacing: .03em;
   }
-  .t1 .filters a:first-child { font-weight: 700; }
   .t1 .grid {
     display: grid; grid-template-columns: repeat(2, 1fr); gap: 0;
     padding: 0 24px 48px; border-left: 1px solid #191816;
@@ -140,7 +134,6 @@
   .t1 footer h2 { font-family: 'Oswald', sans-serif; font-size: 20px; text-transform: uppercase; margin-bottom: 6px; }
   .t1 footer a { color: #B34A2E; }
 
-  /* нижняя панель варианта 1 */
   .t1 .bottom-nav {
     position: fixed; bottom: 0; left: 0; right: 0; z-index: 1500;
     display: grid; grid-template-columns: repeat(3, 1fr);
@@ -204,7 +197,6 @@
   }
   .t2 footer a { color: #141414; text-decoration: none; border-bottom: 1px solid #141414; }
 
-  /* нижняя панель варианта 2 */
   .t2 .bottom-nav {
     position: fixed; bottom: 0; left: 0; right: 0; z-index: 1500;
     display: grid; grid-template-columns: repeat(3, 1fr);
@@ -238,68 +230,28 @@
   .t3 .top nav { display: flex; gap: 16px; }
   .t3 .top a { color: #6b6050; text-decoration: none; }
   .t3 .top a.active { color: #1f1b16; }
-
-  .t3 .hero {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
-    border-bottom: 1px solid #c9bfae;
-  }
-  .t3 .hero .text {
-    padding: 44px 28px; display: flex; flex-direction: column; justify-content: center;
-  }
-  .t3 .hero h1 {
-    font-family: 'Playfair Display', serif; font-weight: 600;
-    font-size: clamp(34px, 5vw, 62px); line-height: 1.02; margin-bottom: 14px;
-  }
+  .t3 .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-bottom: 1px solid #c9bfae; }
+  .t3 .hero .text { padding: 44px 28px; display: flex; flex-direction: column; justify-content: center; }
+  .t3 .hero h1 { font-family: 'Playfair Display', serif; font-weight: 600; font-size: clamp(34px, 5vw, 62px); line-height: 1.02; margin-bottom: 14px; }
   .t3 .hero p { font-size: 14px; line-height: 1.6; color: #5d5447; max-width: 36ch; margin-bottom: 20px; }
-  .t3 .hero .cta {
-    align-self: flex-start; background: #2b241c; color: #EFEAE3;
-    text-decoration: none; padding: 11px 20px; font-size: 13px;
-    letter-spacing: .04em; text-transform: uppercase;
-  }
-  .t3 .hero .visual {
-    background: #e3dbcf; border-left: 1px solid #c9bfae;
-    display: flex; align-items: center; justify-content: center; padding: 20px;
-  }
+  .t3 .hero .cta { align-self: flex-start; background: #2b241c; color: #EFEAE3; text-decoration: none; padding: 11px 20px; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+  .t3 .hero .visual { background: #e3dbcf; border-left: 1px solid #c9bfae; display: flex; align-items: center; justify-content: center; padding: 20px; }
   .t3 .hero .visual img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
-
-  .t3 .filters {
-    display: flex; flex-wrap: wrap; gap: 8px;
-    padding: 16px 24px; border-bottom: 1px solid #c9bfae;
-  }
-  .t3 .filters a {
-    color: #1f1b16; text-decoration: none; font-size: 13px;
-    padding: 6px 14px; border: 1px solid #c9bfae; border-radius: 999px;
-    background: #f7f3ec;
-  }
+  .t3 .filters { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 24px; border-bottom: 1px solid #c9bfae; }
+  .t3 .filters a { color: #1f1b16; text-decoration: none; font-size: 13px; padding: 6px 14px; border: 1px solid #c9bfae; border-radius: 999px; background: #f7f3ec; }
   .t3 .filters a.active { background: #2b241c; color: #EFEAE3; border-color: #2b241c; }
-
-  .t3 .grid {
-    display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px;
-    padding: 22px 24px 48px;
-  }
-  .t3 .item {
-    background: #f7f3ec; border: 1px solid #d9cfbe; padding: 14px;
-    display: flex; flex-direction: column;
-  }
+  .t3 .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; padding: 22px 24px 48px; }
+  .t3 .item { background: #f7f3ec; border: 1px solid #d9cfbe; padding: 14px; display: flex; flex-direction: column; }
   .t3 .item .img-wrap { background: #e3dbcf; margin-bottom: 12px; }
   .t3 .item h3 { font-family: 'Playfair Display', serif; font-size: 21px; font-weight: 600; margin-bottom: 4px; }
   .t3 .item p { font-size: 13px; color: #5d5447; line-height: 1.5; margin-bottom: 12px; flex: 1; }
   .t3 .item .row { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #d9cfbe; padding-top: 10px; }
   .t3 .item .price { font-weight: 800; font-size: 17px; }
-  .t3 .item .buy {
-    background: #1f1b16; color: #EFEAE3; border: none; cursor: pointer;
-    font-size: 12px; letter-spacing: .04em; text-transform: uppercase;
-    padding: 7px 12px;
-  }
-  .t3 footer {
-    border-top: 1px solid #c9bfae; padding: 24px;
-    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
-    font-size: 13px; line-height: 1.6; color: #5d5447;
-  }
+  .t3 .item .buy { background: #1f1b16; color: #EFEAE3; border: none; cursor: pointer; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; padding: 7px 12px; }
+  .t3 footer { border-top: 1px solid #c9bfae; padding: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; font-size: 13px; line-height: 1.6; color: #5d5447; }
   .t3 footer h2 { font-family: 'Playfair Display', serif; font-size: 18px; color: #1f1b16; margin-bottom: 4px; }
   .t3 footer a { color: #1f1b16; text-decoration: underline; }
 
-  /* нижняя панель варианта 3 */
   .t3 .bottom-nav {
     position: fixed; bottom: 0; left: 0; right: 0; z-index: 1500;
     display: grid; grid-template-columns: repeat(3, 1fr);
@@ -320,7 +272,6 @@
     padding: 0 4px; margin-left: 4px;
   }
 
-  /* адаптив */
   @media (max-width: 760px) {
     .t1 .hero { grid-template-columns: 1fr; }
     .t1 .hero .side { justify-self: start; }
@@ -351,9 +302,9 @@
 <!-- ВАРИАНТ 1 -->
 <section id="v1" class="screen t1 site">
   <div class="back-bar"><button class="back-btn" onclick="show('picker')">← Назад</button></div>
-  <header class="top" id="t1-top">
+  <header class="top">
     <span>МАГАЗИН НА ТОЛСТОГО</span>
-    <nav><a class="active" href="#t1-top">Главная</a><a href="#t1-catalog">Каталог</a></nav>
+    <nav><a class="active" href="#" onclick="scrollTop('v1');return false;">Главная</a><a href="#t1-catalog" onclick="scrollToCatalog('t1-catalog');return false;">Каталог</a></nav>
   </header>
 
   <div class="hero">
@@ -361,26 +312,62 @@
     <div class="side">
       <strong>Забрать сегодня</strong>
       ул. Толстого 180Б и ул. Осетинская 105А. Размеры 40–45, примерка на месте.
-      <a href="#t1-catalog">Смотреть каталог</a>
+      <a href="#t1-catalog" onclick="scrollToCatalog('t1-catalog');return false;">Смотреть каталог</a>
     </div>
   </div>
 
   <nav class="filters" id="t1-catalog">
-    <a href="#t1-catalog">Мужская одежда</a><a href="#t1-catalog">Обувь</a><a href="#t1-catalog">Аксессуары</a><a href="#t1-catalog">Скидки</a><a href="#t1-catalog">Новинки</a><a href="#t1-catalog">Акции</a>
+    <a href="#">Мужская одежда</a><a href="#">Обувь</a><a href="#">Аксессуары</a><a href="#">Скидки</a><a href="#">Новинки</a><a href="#">Акции</a>
   </nav>
 
   <div class="grid">
     <div class="item">
-      <div class="img-wrap"><img src="images/img1.jpg" alt="Кожаные кроссовки" onerror="this.style.display='none';this.parentNode.classList.add('ph');this.parentNode.textContent='Фото 1'"></div>
+      <div class="img-wrap"><img src="images/img5.jpg" alt="Кожаные кроссовки" onerror="this.style.display='none';this.parentNode.classList.add('ph');this.parentNode.textContent='Фото'"></div>
       <h3>Кожаные кроссовки</h3>
-      <p>Телячья кожа, бордо, размеры 40–45. Подошва резиновая, шнурки в комплекте.</p>
-      <div class="row"><span class="price">5000₽</span><button class="buy" onclick="addToCart('Кожаные кроссовки', 5000)">В корзину</button></div>
+      <p>Премиальные кожаные кроссовки темно-синего цвета</p>
+      <div class="row"><span class="price">5000₽</span><button class="buy" onclick="addToCart('Кожаные кроссовки (тёмно-синие)', 5000)">В корзину</button></div>
     </div>
     <div class="item">
-      <div class="img-wrap"><img src="images/img2.jpg" alt="Кожаные кроссовки" onerror="this.style.display='none';this.parentNode.classList.add('ph');this.parentNode.textContent='Фото 2'"></div>
+      <div class="img-wrap"><img src="images/img3.jpg" alt="Кожаные кроссовки" onerror="this.style.display='none';this.parentNode.classList.add('ph');this.parentNode.textContent='Фото'"></div>
       <h3>Кожаные кроссовки</h3>
-      <p>Телячья кожа, бордо, размеры 40–45. Подошва резиновая, шнурки в комплекте.</p>
-      <div class="row"><span class="price">5000₽</span><button class="buy" onclick="addToCart('Кожаные кроссовки', 5000)">В корзину</button></div>
+      <p>Премиальные кожаные кроссовки бордового цвета</p>
+      <div class="row"><span class="price">5000₽</span><button class="buy" onclick="addToCart('Кожаные кроссовки (бордо)', 5000)">В корзину</button></div>
+    </div>
+    <div class="item">
+      <div class="img-wrap"><img src="images/img7.jpg" alt="Худи" onerror="this.style.display='none';this.parentNode.classList.add('ph');this.parentNode.textContent='Фото'"></div>
+      <h3>Худи</h3>
+      <p>Утеплённый худи на каждый день</p>
+      <div class="row"><span class="price">8500₽</span><button class="buy" onclick="addToCart('Худи', 8500)">В корзину</button></div>
+    </div>
+    <div class="item">
+      <div class="img-wrap"><img src="images/img6.jpg" alt="Барсетка" onerror="this.style.display='none';this.parentNode.classList.add('ph');this.parentNode.textContent='Фото'"></div>
+      <h3>Барсетка</h3>
+      <p>Барсетка из натуральной кожи</p>
+      <div class="row"><span class="price">2500₽</span><button class="buy" onclick="addToCart('Барсетка', 2500)">В корзину</button></div>
+    </div>
+    <div class="item">
+      <div class="img-wrap"><img src="images/img2.jpg" alt="Кожаные кроссовки" onerror="this.style.display='none';this.parentNode.classList.add('ph');this.parentNode.textContent='Фото'"></div>
+      <h3>Кожаные кроссовки</h3>
+      <p>Бордовая кожа, размеры 40–45</p>
+      <div class="row"><span class="price">5000₽</span><button class="buy" onclick="addToCart('Кожаные кроссовки (бордо)', 5000)">В корзину</button></div>
+    </div>
+    <div class="item">
+      <div class="img-wrap"><img src="images/img1.jpg" alt="Кроссовки" onerror="this.style.display='none';this.parentNode.classList.add('ph');this.parentNode.textContent='Фото'"></div>
+      <h3>Кроссовки замшевые</h3>
+      <p>Замша, бежевая подошва, размеры 40–44</p>
+      <div class="row"><span class="price">6200₽</span><button class="buy" onclick="addToCart('Кроссовки замшевые', 6200)">В корзину</button></div>
+    </div>
+    <div class="item">
+      <div class="img-wrap"><img src="images/img4.jpg" alt="Кеды" onerror="this.style.display='none';this.parentNode.classList.add('ph');this.parentNode.textContent='Фото'"></div>
+      <h3>Кеды кожаные</h3>
+      <p>Классические кеды, размеры 40–45</p>
+      <div class="row"><span class="price">4300₽</span><button class="buy" onclick="addToCart('Кеды кожаные', 4300)">В корзину</button></div>
+    </div>
+    <div class="item">
+      <div class="img-wrap"><img src="images/img8.jpg" alt="Куртка" onerror="this.style.display='none';this.parentNode.classList.add('ph');this.parentNode.textContent='Фото'"></div>
+      <h3>Куртка демисезонная</h3>
+      <p>Плотная ткань, размеры S–XL</p>
+      <div class="row"><span class="price">7400₽</span><button class="buy" onclick="addToCart('Куртка демисезонная', 7400)">В корзину</button></div>
     </div>
   </div>
 
@@ -396,7 +383,7 @@
   </footer>
 
   <nav class="bottom-nav">
-    <button onclick="scrollTop('v1')" class="active">Главная</button>
+    <button class="active" onclick="scrollTop('v1')">Главная</button>
     <button onclick="openCart()">Корзина <span class="cart-count" data-count>0</span></button>
     <button onclick="openProfile()">Профиль</button>
   </nav>
@@ -405,31 +392,64 @@
 <!-- ВАРИАНТ 2 -->
 <section id="v2" class="screen t2 site">
   <div class="back-bar"><button class="back-btn" onclick="show('picker')">← Назад</button></div>
-  <header class="masthead" id="t2-top">
+  <header class="masthead">
     <h1>Мужской магазин</h1>
     <span>пн–сб, 10:00–19:00</span>
   </header>
 
   <div class="feed">
     <article class="lead-story">
-      <div class="img-wrap"><img src="images/img1.jpg" alt="Кожаные кроссовки" onerror="this.style.display='none';this.parentNode.classList.add('ph');this.parentNode.textContent='Фото 1'"></div>
-      <h2>Кроссовки из телячьей кожи</h2>
-      <p>Бордо, размеры 40–45. Подошва резиновая, шнурки в комплекте. Забрать сегодня на Толстого 180Б или Осетинской 105А.</p>
+      <div class="img-wrap"><img src="images/img5.jpg" alt="Кожаные кроссовки" onerror="this.style.display='none';this.parentNode.classList.add('ph');this.parentNode.textContent='Фото'"></div>
+      <h2>Кожаные кроссовки</h2>
+      <p>Премиальные кожаные кроссовки темно-синего цвета. Забрать сегодня на Толстого 180Б или Осетинской 105А.</p>
       <div class="row">
         <span class="price">5000₽</span>
-        <button class="buy" onclick="addToCart('Кожаные кроссовки', 5000)">В корзину</button>
+        <button class="buy" onclick="addToCart('Кожаные кроссовки (тёмно-синие)', 5000)">В корзину</button>
       </div>
     </article>
 
     <article class="story">
-      <div class="img-wrap"><img src="images/img2.jpg" alt="Кожаные кроссовки" onerror="this.style.display='none';this.parentNode.classList.add('ph');this.parentNode.textContent='Фото 2'"></div>
+      <div class="img-wrap"><img src="images/img3.jpg" alt="Кожаные кроссовки" onerror="this.style.display='none';this.parentNode.classList.add('ph');this.parentNode.textContent='Фото'"></div>
       <div>
         <h3>Кожаные кроссовки</h3>
-        <p>Телячья кожа, бордо. Размеры 40–45, подошва резиновая.</p>
-        <div class="row">
-          <span class="price">5000₽</span>
-          <button class="buy" onclick="addToCart('Кожаные кроссовки', 5000)">В корзину</button>
-        </div>
+        <p>Премиальные кожаные кроссовки бордового цвета</p>
+        <div class="row"><span class="price">5000₽</span><button class="buy" onclick="addToCart('Кожаные кроссовки (бордо)', 5000)">В корзину</button></div>
+      </div>
+    </article>
+
+    <article class="story">
+      <div class="img-wrap"><img src="images/img7.jpg" alt="Худи" onerror="this.style.display='none';this.parentNode.classList.add('ph');this.parentNode.textContent='Фото'"></div>
+      <div>
+        <h3>Худи</h3>
+        <p>Утеплённый худи на каждый день</p>
+        <div class="row"><span class="price">8500₽</span><button class="buy" onclick="addToCart('Худи', 8500)">В корзину</button></div>
+      </div>
+    </article>
+
+    <article class="story">
+      <div class="img-wrap"><img src="images/img6.jpg" alt="Барсетка" onerror="this.style.display='none';this.parentNode.classList.add('ph');this.parentNode.textContent='Фото'"></div>
+      <div>
+        <h3>Барсетка</h3>
+        <p>Барсетка из натуральной кожи</p>
+        <div class="row"><span class="price">2500₽</span><button class="buy" onclick="addToCart('Барсетка', 2500)">В корзину</button></div>
+      </div>
+    </article>
+
+    <article class="story">
+      <div class="img-wrap"><img src="images/img1.jpg" alt="Кроссовки" onerror="this.style.display='none';this.parentNode.classList.add('ph');this.parentNode.textContent='Фото'"></div>
+      <div>
+        <h3>Кроссовки замшевые</h3>
+        <p>Замша, бежевая подошва, размеры 40–44</p>
+        <div class="row"><span class="price">6200₽</span><button class="buy" onclick="addToCart('Кроссовки замшевые', 6200)">В корзину</button></div>
+      </div>
+    </article>
+
+    <article class="story">
+      <div class="img-wrap"><img src="images/img8.jpg" alt="Куртка" onerror="this.style.display='none';this.parentNode.classList.add('ph');this.parentNode.textContent='Фото'"></div>
+      <div>
+        <h3>Куртка демисезонная</h3>
+        <p>Плотная ткань, размеры S–XL</p>
+        <div class="row"><span class="price">7400₽</span><button class="buy" onclick="addToCart('Куртка демисезонная', 7400)">В корзину</button></div>
       </div>
     </article>
   </div>
@@ -440,7 +460,7 @@
   </footer>
 
   <nav class="bottom-nav">
-    <button onclick="scrollTop('v2')" class="active">Главная</button>
+    <button class="active" onclick="scrollTop('v2')">Главная</button>
     <button onclick="openCart()">Корзина <span class="cart-count" data-count>0</span></button>
     <button onclick="openProfile()">Профиль</button>
   </nav>
@@ -449,19 +469,19 @@
 <!-- ВАРИАНТ 3 -->
 <section id="v3" class="screen t3 site">
   <div class="back-bar"><button class="back-btn" onclick="show('picker')">← Назад</button></div>
-  <header class="top" id="t3-top">
+  <header class="top">
     <span>Мужской универмаг</span>
-    <nav><a class="active" href="#t3-top">Главная</a><a href="#t3-catalog">Каталог</a></nav>
+    <nav><a class="active" href="#" onclick="scrollTop('v3');return false;">Главная</a><a href="#t3-catalog" onclick="scrollToCatalog('t3-catalog');return false;">Каталог</a></nav>
   </header>
 
   <div class="hero">
     <div class="text">
       <h1>Кроссовки и вещи на каждый день</h1>
-      <p>Кожаные кроссовки бордового цвета, размеры 40–45. Скидка 20% до конца недели. Забрать можно на Толстого 180Б или Осетинской 105А.</p>
-      <a class="cta" href="#t3-catalog">Смотреть каталог</a>
+      <p>Кожаные кроссовки, худи, куртки и аксессуары. Скидка 20% на обувь до конца недели. Забрать на Толстого 180Б или Осетинской 105А.</p>
+      <a class="cta" href="#t3-catalog" onclick="scrollToCatalog('t3-catalog');return false;">Смотреть каталог</a>
     </div>
     <div class="visual">
-      <img src="images/img1.jpg" alt="Кожаные кроссовки" onerror="this.style.display='none';this.parentNode.classList.add('ph');this.parentNode.textContent='Фото 1'">
+      <img src="images/img5.jpg" alt="Кожаные кроссовки" onerror="this.style.display='none';this.parentNode.classList.add('ph');this.parentNode.textContent='Фото'">
     </div>
   </div>
 
@@ -471,16 +491,52 @@
 
   <div class="grid">
     <div class="item">
-      <div class="img-wrap"><img src="images/img1.jpg" alt="Кожаные кроссовки" onerror="this.style.display='none';this.parentNode.classList.add('ph');this.parentNode.textContent='Фото 1'"></div>
+      <div class="img-wrap"><img src="images/img5.jpg" alt="Кожаные кроссовки" onerror="this.style.display='none';this.parentNode.classList.add('ph');this.parentNode.textContent='Фото'"></div>
       <h3>Кожаные кроссовки</h3>
-      <p>Телячья кожа, бордо, размеры 40–45. Подошва резиновая, шнурки в комплекте.</p>
-      <div class="row"><span class="price">5000₽</span><button class="buy" onclick="addToCart('Кожаные кроссовки', 5000)">В корзину</button></div>
+      <p>Премиальные кожаные кроссовки темно-синего цвета</p>
+      <div class="row"><span class="price">5000₽</span><button class="buy" onclick="addToCart('Кожаные кроссовки (тёмно-синие)', 5000)">В корзину</button></div>
     </div>
     <div class="item">
-      <div class="img-wrap"><img src="images/img2.jpg" alt="Кожаные кроссовки" onerror="this.style.display='none';this.parentNode.classList.add('ph');this.parentNode.textContent='Фото 2'"></div>
+      <div class="img-wrap"><img src="images/img3.jpg" alt="Кожаные кроссовки" onerror="this.style.display='none';this.parentNode.classList.add('ph');this.parentNode.textContent='Фото'"></div>
       <h3>Кожаные кроссовки</h3>
-      <p>Телячья кожа, бордо, размеры 40–45. Подошва резиновая, шнурки в комплекте.</p>
-      <div class="row"><span class="price">5000₽</span><button class="buy" onclick="addToCart('Кожаные кроссовки', 5000)">В корзину</button></div>
+      <p>Премиальные кожаные кроссовки бордового цвета</p>
+      <div class="row"><span class="price">5000₽</span><button class="buy" onclick="addToCart('Кожаные кроссовки (бордо)', 5000)">В корзину</button></div>
+    </div>
+    <div class="item">
+      <div class="img-wrap"><img src="images/img7.jpg" alt="Худи" onerror="this.style.display='none';this.parentNode.classList.add('ph');this.parentNode.textContent='Фото'"></div>
+      <h3>Худи</h3>
+      <p>Утеплённый худи на каждый день</p>
+      <div class="row"><span class="price">8500₽</span><button class="buy" onclick="addToCart('Худи', 8500)">В корзину</button></div>
+    </div>
+    <div class="item">
+      <div class="img-wrap"><img src="images/img6.jpg" alt="Барсетка" onerror="this.style.display='none';this.parentNode.classList.add('ph');this.parentNode.textContent='Фото'"></div>
+      <h3>Барсетка</h3>
+      <p>Барсетка из натуральной кожи</p>
+      <div class="row"><span class="price">2500₽</span><button class="buy" onclick="addToCart('Барсетка', 2500)">В корзину</button></div>
+    </div>
+    <div class="item">
+      <div class="img-wrap"><img src="images/img1.jpg" alt="Кроссовки" onerror="this.style.display='none';this.parentNode.classList.add('ph');this.parentNode.textContent='Фото'"></div>
+      <h3>Кроссовки замшевые</h3>
+      <p>Замша, бежевая подошва, размеры 40–44</p>
+      <div class="row"><span class="price">6200₽</span><button class="buy" onclick="addToCart('Кроссовки замшевые', 6200)">В корзину</button></div>
+    </div>
+    <div class="item">
+      <div class="img-wrap"><img src="images/img4.jpg" alt="Кеды" onerror="this.style.display='none';this.parentNode.classList.add('ph');this.parentNode.textContent='Фото'"></div>
+      <h3>Кеды кожаные</h3>
+      <p>Классические кеды, размеры 40–45</p>
+      <div class="row"><span class="price">4300₽</span><button class="buy" onclick="addToCart('Кеды кожаные', 4300)">В корзину</button></div>
+    </div>
+    <div class="item">
+      <div class="img-wrap"><img src="images/img8.jpg" alt="Куртка" onerror="this.style.display='none';this.parentNode.classList.add('ph');this.parentNode.textContent='Фото'"></div>
+      <h3>Куртка демисезонная</h3>
+      <p>Плотная ткань, размеры S–XL</p>
+      <div class="row"><span class="price">7400₽</span><button class="buy" onclick="addToCart('Куртка демисезонная', 7400)">В корзину</button></div>
+    </div>
+    <div class="item">
+      <div class="img-wrap"><img src="images/img2.jpg" alt="Кожаные кроссовки" onerror="this.style.display='none';this.parentNode.classList.add('ph');this.parentNode.textContent='Фото'"></div>
+      <h3>Кожаные кроссовки</h3>
+      <p>Бордовая кожа, размеры 40–45</p>
+      <div class="row"><span class="price">5000₽</span><button class="buy" onclick="addToCart('Кожаные кроссовки (бордо)', 5000)">В корзину</button></div>
     </div>
   </div>
 
@@ -497,7 +553,7 @@
   </footer>
 
   <nav class="bottom-nav">
-    <button onclick="scrollTop('v3')" class="active">Главная</button>
+    <button class="active" onclick="scrollTop('v3')">Главная</button>
     <button onclick="openCart()">Корзина <span class="cart-count" data-count>0</span></button>
     <button onclick="openProfile()">Профиль</button>
   </nav>
@@ -532,73 +588,44 @@
 
 <script>
   const CART_KEY = 'demo_cart_v1';
-
-  function getCart() {
-    try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; }
-    catch { return []; }
-  }
-  function saveCart(cart) {
-    localStorage.setItem(CART_KEY, JSON.stringify(cart));
-    renderCart();
-  }
+  function getCart() { try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch { return []; } }
+  function saveCart(c) { localStorage.setItem(CART_KEY, JSON.stringify(c)); renderCart(); }
   function addToCart(name, price) {
     const cart = getCart();
     const found = cart.find(i => i.name === name && i.price === price);
-    if (found) found.qty += 1;
-    else cart.push({ name, price, qty: 1 });
-    saveCart(cart);
-    openCart();
+    if (found) found.qty += 1; else cart.push({ name, price, qty: 1 });
+    saveCart(cart); openCart();
   }
-  function removeFromCart(index) {
-    const cart = getCart();
-    cart.splice(index, 1);
-    saveCart(cart);
-  }
+  function removeFromCart(i) { const c = getCart(); c.splice(i, 1); saveCart(c); }
   function clearCart() { saveCart([]); }
-
   function renderCart() {
     const cart = getCart();
     const itemsEl = document.getElementById('cartItems');
     const totalEl = document.getElementById('cartTotal');
-    if (!itemsEl) return;
-
     itemsEl.innerHTML = cart.length
-      ? cart.map((item, i) => `
-        <div class="cart-item">
-          <div><strong>${item.name}</strong><small>${item.price} ₽ × ${item.qty}</small></div>
-          <button onclick="removeFromCart(${i})">Удалить</button>
-        </div>`).join('')
+      ? cart.map((item, i) => `<div class="cart-item"><div><strong>${item.name}</strong><small>${item.price} ₽ × ${item.qty}</small></div><button onclick="removeFromCart(${i})">Удалить</button></div>`).join('')
       : '<p style="color:#777;font-size:14px">Корзина пуста</p>';
-
-    const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-    totalEl.textContent = total.toLocaleString('ru-RU') + ' ₽';
-
-    const count = cart.reduce((sum, i) => sum + i.qty, 0);
+    totalEl.textContent = cart.reduce((s, i) => s + i.price * i.qty, 0).toLocaleString('ru-RU') + ' ₽';
+    const count = cart.reduce((s, i) => s + i.qty, 0);
     document.querySelectorAll('[data-count]').forEach(el => el.textContent = count);
   }
-
-  function openCart() {
-    renderCart();
-    document.getElementById('cartPanel').classList.add('open');
-  }
-  function openProfile() {
-    document.getElementById('profilePanel').classList.add('open');
-  }
-  function closeSheet(id) {
-    document.getElementById(id).classList.remove('open');
-  }
+  function openCart() { renderCart(); document.getElementById('cartPanel').classList.add('open'); }
+  function openProfile() { document.getElementById('profilePanel').classList.add('open'); }
+  function closeSheet(id) { document.getElementById(id).classList.remove('open'); }
   function scrollTop(id) {
     const sec = document.getElementById(id);
     if (sec) window.scrollTo({ top: sec.offsetTop, behavior: 'smooth' });
   }
-
+  function scrollToCatalog(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
   function show(id) {
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
     const el = document.getElementById(id);
     if (el) el.classList.add('active');
     window.scrollTo(0, 0);
   }
-
   renderCart();
 </script>
 </body>
